@@ -2,7 +2,7 @@
 Just for Intro
 <br>
 Check out at: <br>
-<a href="http://brainmetron.ml/">BrainMetron.ml</a>
+<a href="http://brainmetron.ml/">BrainMetron.com</a>
 <br> OR <br>
 https://atharvachavan.github.io/brainmetron/
 <br> <br>
