@@ -19,7 +19,6 @@ addEventListener('hashchange',route);route();
 // A second click on the current page link leaves the hash unchanged, so go to the target here.
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
-  if(a.dataset.for)$('f-what').value=a.dataset.for;
   if(a.hash===location.hash){e.preventDefault();a.hash==='#enquire'?$('enquire').scrollIntoView():scrollTo({top:0});}
 });
 
@@ -45,13 +44,17 @@ const draw=()=>{
 };
 $('next').onclick=()=>{n=(n+1)%steps.length;draw()};$('prev').onclick=()=>{n=Math.max(0,n-1);draw()};draw();
 
+// Local time in each city, kept current while the page is open.
+const clock=()=>document.querySelectorAll('time[data-tz]').forEach(t=>t.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:t.dataset.tz,hour:'2-digit',minute:'2-digit'}).format(new Date()));
+clock();setInterval(clock,15000);
+
 // The request is only composed here. The visitor sends it from their own WhatsApp or email.
-const ids=['f-name','f-city','f-who','f-what','f-goal'];
+const ids=['f-name','f-city','f-who','f-level','f-goal'];
 try{const d=JSON.parse(sessionStorage.getItem('bm-draft')||'{}');ids.forEach(i=>{if(d[i])$(i).value=d[i]})}catch{}
 $('form').addEventListener('input',()=>{$('ready').hidden=true;try{sessionStorage.setItem('bm-draft',JSON.stringify(Object.fromEntries(ids.map(i=>[i,$(i).value]))))}catch{}});
 $('form').addEventListener('submit',e=>{
   e.preventDefault();const v=i=>$(i).value.trim();
-  const t=`Hello BrainMetron, I would like to request a consultation.\n\nName: ${v('f-name')}\nLocation: ${v('f-city')}\nFor: ${v('f-who')}\nDiscipline: ${v('f-what')}`+(v('f-goal')?`\nGoal: ${v('f-goal')}`:'');
+  const t=`Hello BrainMetron, I would like to request a chess consultation.\n\nName: ${v('f-name')}\nLocation: ${v('f-city')}\nFor: ${v('f-who')}\nCurrent level: ${v('f-level')}`+(v('f-goal')?`\nGoal: ${v('f-goal')}`:'');
   $('wa').href='https://wa.me/917276651590?text='+encodeURIComponent(t);
   $('ml').href='mailto:brainmetron@gmail.com?subject='+encodeURIComponent('Consultation request')+'&body='+encodeURIComponent(t);
   $('ready').hidden=false;$('wa').focus();
