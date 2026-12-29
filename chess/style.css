@@ -28,7 +28,7 @@ nav{display:flex;gap:28px}nav a{text-decoration:none;padding:10px 0;border-botto
 @keyframes push{from{transform:scale(1.07)}}
 .statement{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,7vw,110px);align-items:end}
 .levels{padding-inline:0;padding-bottom:clamp(56px,7vw,104px);background:var(--ivory)}
-.levels h2,.four{padding-inline:max(5vw,20px,(100vw - 1240px)/2)}.levels img{width:100%;margin:clamp(32px,4vw,56px) 0}
+.levels h2,.levels .acts,.four{padding-inline:max(5vw,20px,(100vw - 1240px)/2)}.levels img{width:100%;margin:clamp(32px,4vw,56px) 0}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
 .four p,.three p,.steps p{margin-top:10px}
 .two{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(36px,7vw,110px);margin-top:52px}
